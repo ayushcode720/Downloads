@@ -1,0 +1,51 @@
+body{
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.list{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.work,.date{
+    border: 1px black solid;
+    width: 200px;
+    height: 35px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 2px;
+    font-size: 17px;
+    outline: none;
+}
+
+.butt{
+    width: 120px;
+    height: 38px;
+    background-color: rgb(14, 135, 14);
+    color: white;
+    border: none;
+    font-size: 15px;
+    border-radius: 2px;
+    outline: none;
+}
+
+.delete{
+    width: 120px;
+    height: 38px;
+    background-color: rgb(182, 6, 15);
+    color: white;
+    border: none;
+    font-size: 15px;
+    border-radius: 2px;
+}
+
+.main{
+    display: inline-flex;
+    gap: 4px;
+}
+
+.line,.line2,.button{
+    width: 212px;
+}

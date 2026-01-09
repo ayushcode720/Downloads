@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DOM project</title>
+
+    <style>
+        .rocky {
+            margin-top: 40px;
+        }
+
+        .here {
+            display: block;
+            margin-bottom: 40px;
+        }
+
+        
+        .line{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .js{
+            width: 94px;
+            height: 36px;
+            border-radius: 50px;
+            border: none;
+            background-color: black;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 36px;
+        }
+        
+        .order{
+            height: 35px;
+            width: 173px;
+            padding-left: 9px;
+            font-size: 15px;
+        }
+
+        .Call{
+            height: 41.2px;
+            width: 100px;
+            color: white;
+            background-color: rgb(0, 128, 0);
+            border: none;
+            font-size: 15px;
+        }
+
+        .rocky{
+            margin-top: 54px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .here{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .Subscribed{
+            background-color: rgb(240,240,240);
+            color: black;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <p class="line">YouTube Subscribe Button</p>
+
+    <button class="js" onclick="s();">Subscribe</button>
+
+    <p class="line">Amazon Shipping Calculator</p>
+
+    <p class="line">Orders under $40 = +$10 shipping.</p>
+
+    <p class="line">Orders over $40 = FREE shipping.</p>
+
+    <input onkeydown="enter(event)" placeholder="Cost of order" class="order" type="text">
+
+    <button class="Call" onclick="calculate()">Calculate</button>
+
+    <p class="price"></p>
+
+    
+    <p class="rocky">Rock Paper scissors</p>
+
+    <a href="rock-paper-scissors.html" class="here">Click here</a>
+
+
+    <script>
+
+        function enter(event){
+        if(event.key === `Enter`){
+        calculate(); 
+    }
+        }
+
+        function calculate() {
+            let amount = Number(document.querySelector(`.order`).value);
+
+            if (amount <= 0) {
+                document.querySelector(`.price`).innerHTML = `Enter a Valid amount`;
+            }
+            else
+                if (amount < 40) {
+                    amount += 10;
+                    document.querySelector(`.price`).innerHTML = amount + `$`;
+                }
+                else {
+                    document.querySelector(`.price`).innerHTML = amount + `$`;
+                }
+
+        }
+
+        function s() {
+            let sub = document.querySelector(`.js`);
+           
+           if(sub.innerHTML === `Subscribe`){
+            sub.innerHTML = `Subscribed`;
+            sub.classList.add(`Subscribed`);
+           }
+           else{
+            sub.innerHTML = `Subscribe`;
+            sub.classList.remove(`Subscribed`);
+           }
+        }
+        
+    </script>
+</body>
+
+</html>

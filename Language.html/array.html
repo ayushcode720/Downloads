@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>To Do List</title>
+
+</head>
+
+<body>
+
+    <input class="input-box" type="text" placeholder="To Do" onkeydown="enter(event);">
+
+    <button class="butts" onclick="add();">Add</button>
+
+    <div class="list"></div>
+
+    <script>
+        let work = document.querySelector(`.input-box`);
+        let list = document.querySelector(`.list`);
+        let arr = [];
+
+        function add() {
+
+            if (work.value === ``) { return; }
+            else { arr.push(work.value); }
+            print();
+            work.value = ``;
+        }
+
+        function print() {
+            let string = ``;
+
+            for (let i = 0; i < arr.length; i++) {
+                string += `<p>${arr[i]}</p>`;
+            }
+            document.querySelector(`.list`).innerHTML = string;
+        }
+
+        function enter(event) {
+            if (event.key === `Enter`) {
+                add();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+  <!DOCTYPE html>
+  <html>
+  <head>
+
+    <title>Clock.in</title>
+
+    <style>
+
+      *{
+        background-color: #1e1e1e;
+        margin: 0;
+      }
+
+      body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        gap: 10px;
+      }
+      .whole{
+        color: white;
+        flex-direction: column;
+        border: white 2px  solid;
+        width: 150px;
+        height: 150px;
+        border-radius: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+
+  <body>
+
+  <div class="whole">
+    <div class="time"></div>
+    <div class="swift"></div>
+  </div>
+
+  <div class="whole">
+    <div class="year2"></div>
+    <div class="day"></div>
+  </div>
+
+    <script>
+      function time() {
+        let now = new Date();
+
+        let second = now.getSeconds();
+        if (second < 10) {
+          second = `0` + second;
+        }
+
+        let minutes = now.getMinutes();
+        if (minutes < 10) {    
+
+          minutes = `0` + minutes;
+        }  
+
+        let swift = ``;
+        let hour = now.getHours();
+
+        if(hour >= 12){
+          swift = `pm`;}
+          else{
+            swift = `am`;
+          }
+
+        if (hour > 12){ 
+          hour = hour - 12;
+        }
+        if(hour === 0){
+          hour = 12;
+        }
+
+        if (hour < 10) {
+          hour = `0` + hour;
+        }
+
+        let year = now.getFullYear();
+
+        let time = now.getDay();
+
+        let day = [
+          `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`
+        ]
+
+        document.querySelector(`.time`).innerHTML = `Time: ${hour}:${minutes}:${second}`;
+        document.querySelector(`.swift`).innerHTML = swift;
+
+        document.querySelector(`.day`).innerHTML = `Day: ${day[time]}`;
+        document.querySelector(`.year2`).innerHTML = `Year: ${year}`;
+      }
+
+      setInterval(time, 1000);
+      time();
+      
+    </script>
+  </body>
+
+  </html>

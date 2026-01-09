@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Head and Tails</title>
+
+    <style>
+        *{
+            background-color: #1e1e1e;
+            margin: 0;
+            padding: 0;
+        }
+
+        .whole{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .button{
+            background: linear-gradient(to left,rgb(0, 255, 183),rgb(6, 164, 188));
+            border: solid 2px black;
+            height: 35px;
+            width: 90px;
+            font-size: 14px;
+        }
+
+        .reset{
+            background-color: white;
+            border: solid 2px black;
+            height: 35px;
+            width: 90px;
+            font-size: 14px;
+            border-bottom-right-radius: 10px;
+            border-top-left-radius: 10px;
+        }
+
+        .points{
+            color: white;
+            margin: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+        }
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="whole">
+        <div class="butts">
+
+    <button class="button" onclick="
+            let move = computer_move();
+
+            if(move === `Heads`){
+                score.wins++;
+                document.querySelector(`.points`).innerHTML = `Right guess:   win: ${score.wins}     lose: ${score.lose}`;
+                localStorage.setItem(`win`,score.wins);
+
+
+            }
+            else{
+                score.lose++;
+                document.querySelector(`.points`).innerHTML = `Wrong guess:   win: ${score.wins}     lose: ${score.lose}`;
+                localStorage.setItem(`lose`,score.lose);
+            }
+            ">Heads</button>
+
+
+
+    <button class="button" onclick="
+        move = computer_move();
+
+            if(move === `Tails`){
+                score.wins++;
+                document.querySelector(`.points`).innerHTML = `Right guess:   win: ${score.wins}     lose: ${score.lose}`;
+                localStorage.setItem(`win`,score.wins);
+            }
+            else{
+                score.lose++;
+                document.querySelector(`.points`).innerHTML = `Wrong guess:   win: ${score.wins}     lose: ${score.lose}`;
+                localStorage.setItem(`lose`,score.lose);
+            }
+        ">Tails</button>
+        </div>
+
+        <p class="points">win: 0 lose: 0</p>
+
+    
+    <button class="reset" onclick="
+    score.wins = 0;
+    score.lose = 0;
+    localStorage.setItem(`win`, 0);
+    localStorage.setItem(`lose`, 0);
+    document.querySelector(`.points`).innerHTML = ` win: ${score.wins}     lose: ${score.lose}`
+    ">Reset Score</button>
+
+    </div>
+    <script>
+
+        score = {wins : Number(localStorage.getItem(`win`)) || 0, lose : Number(localStorage.getItem(`lose`)) || 0}
+
+        function computer_move() {
+            let random = Math.random();
+            return random <= 0.5 ? `Tails` : `Heads`;
+        }
+    </script>
+</body>
+
+</html>

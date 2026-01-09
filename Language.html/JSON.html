@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <button onclick="
+            string += '1';
+            localStorage.setItem(`string`,JSON.stringify(string));
+            console.log(JSON.parse(localStorage.getItem(`string`)));
+            ">+1</button>
+
+        <button onclick="
+        string += `2`;
+        ">+2</button>
+
+        <button onclick="
+        string += `+`;
+        ">+</button>
+
+        <button onclick="
+        string += `=`;
+        ">=</button>
+
+        <script>
+            let string = ``;
+        </script>
+    </body>
+</html>
